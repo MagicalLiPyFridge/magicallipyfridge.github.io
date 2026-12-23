@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Hexo Theme Redefine">
+    
+    
+        <meta name="description" content="我是谁并不重要，这里所写的东西也不重要，因为我每一个明天都可能会死去。">
+    
+    <meta name="author" content="Litempyre">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes ASAP (before DOMContentLoaded)
+            (function() {
+                const addBodyClass = () => {
+                    const b = document.body;
+                    if (!b) return false;
+                    b.classList.add(theme + "-mode");
+                    return true;
+                };
+
+                // Try immediately
+                if (addBodyClass()) return;
+
+                // Observe until body exists
+                const mo = new MutationObserver(() => {
+                    if (addBodyClass()) mo.disconnect();
+                });
+                mo.observe(document.documentElement, { childList: true, subtree: true });
+            })();
+        })();
+    </script>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://magicallipyfridge.github.io/rebel-killhouse-room-9/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/lipy_avatar.jpg" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/lipy_avatar.jpg">
+    <meta name="theme-color" content="#A31F34">
+    <link rel="shortcut icon" href="/images/lipy_avatar.jpg">
+    <!--- Page Info-->
+    
+    <title>
+        
+            [WIP] Rebel Killhouse Room ⑨. 昌平地铁重度依赖：荷取化工的往事 | Rebel Killhouse
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+        
+<script src="/js/build/libs/anime.min.js"></script>
+
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"magicallipyfridge.github.io","root":"/","language":"zh-CN"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":false,"auto":false,"list":[]},"code_block":{"copy":true,"style":"simple","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":false,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#A31F34","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":false,"site_uv":true,"post_pv":false},"single_page":true,"preloader":{"enable":true,"custom_message":"小马祈祷中 ..."},"side_tools":{"gear_rotation":true,"auto_expand":true},"open_graph":{"enable":"true,","image":"/images/redefine-og.webp","description":"Hexo Theme Redefine, Redefine Your Hexo Journey."},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/flan.jpg","dark":"/images/flan.jpg"},"title":"Rebel  Killhouse","subtitle":{"text":["推荐使用深色模式（从右下角开启）！","推荐使用深色模式（从右下角开启）！","挣扎着驾驶急救车创死神明...","为前人埋没的劳动成果做出回答，或者至少让它展现","我是谁并不重要，我每一个明天都可能会死去。","你的光临是本博客的荣幸！wwwwwwwwww","爱与包容记心间，友谊魔法永流传"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":50,"backing_speed":25,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#ffc2b9","dark":"#ffc2b9"},"text_style":{"title_size":"3rem","subtitle_size":"1.2rem","line_height":"1rem"},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":false,"style":"default","links":[],"qrs":[]}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Archives":{"path":"/archives","icon":"fa-regular fa-archive"},"About":{"icon":"fa-regular fa-user","submenus":{"Me":"/about","Github":"https://github.com/MagicalLiPyFridge","Pixiv":"https://www.pixiv.net/en/users/91435847"}}},"search":{"enable":false,"preload":true},"Bili":"https://space.bilibili.com/3546614264236125","Bili(old)":"https://space.bilibili.com/356624597"},"page_templates":{"friends_column":2,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":"如果再也见不到你，那祝你早安，午安，晚安。","show_on_mobile":true,"links":{"Archives":{"path":"/archives","icon":"fa-regular fa-archive"},"Tags":{"path":"/tags","icon":"fa-regular fa-tags"}}},"article_date_format":"MM-DD-YYYY","excerpt_length":120,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":false,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/11/20 10:00:00","statistics":true,"customize":"如果再也见不到你，那祝你早安，午安，晚安。","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/11/20 10:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.i18n = {"search":"站内搜索您需要的内容...","toc":"目录","prev":"上一页","next":"下一页","prev_posts":"上一篇","next_posts":"下一篇","page":"第 %d 页","recent_posts":"最新文章","share":"分享","powered_by":"由 %s 驱动","theme":"主题","rss_feed":"RSS Feed","category":"分类","categories":"分类","tag":"标签","tags":"标签","post":"文章","posts":"文章","tagcloud":"标签云","comment":"评论","comments":"评论","top":"置顶","sticky":"置顶","go-back-home":"回到首页","masonry_loading":"照片加载中...","image_viewer":"图片查看器","close":"关闭","exif":{"title":"EXIF","cards":{"camera":"相机","lens":"镜头","exposure":"曝光","other":"其他"},"fields":{"make":"品牌","model":"机型","date_taken":"拍摄时间","lens_model":"镜头","focal_length":"焦距","focus_mode":"对焦模式","shutter":"快门","aperture":"光圈","iso":"感光度","exposure_program":"曝光程序","exposure_compensation":"曝光补偿","metering_mode":"测光模式","flash":"闪光灯","white_balance":"白平衡","latitude":"纬度","longitude":"经度","altitude":"海拔"},"status":{"loading":"加载中...","no_exif":"无 EXIF 信息","library_missing":"EXIF 库未加载","image_source_missing":"图片地址不可用","unavailable":"EXIF 不可用（可能被 CORS 阻止或缺少元数据）","flag_unavailable":"EXIF 不可用"}},"home":"首页","archive":"归档","archives":"归档","about":"关于","links":"链接","link":"链接","friends":"友情链接","friend":"友情链接","timeline":"时间轴","shuoshuo":"说说","bookmarks":"书签","site_uv":"访问人数","site_pv":"总访问量","read_more":"阅读全文","wordcount":"字","min2read":"分钟","changelog":"更新日志","status":"状态","runtime":"博客已运行","days":"天","hours":"小时","minutes":"分钟","seconds":"秒","optimized_by":"并由 Evan 进行优化","rights":"版权所有","site_posts":"共撰写了 %s 篇文章","site_wordcount":"共 %s 字","copyright":{"title":"标题","author":"作者","link":"链接","create_time":"创建于","update_time":"更新于","license_title":"版权声明","license_content":"本文章采用 %s 进行许可。","all_rights_reserved":"版权所有 &#169 %s，禁止转载。","public_domain":"本文为公有领域作品，可自由转载、引用。"},"ago":{"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"},"create_time":"创建","update_time":"更新","expired":"这篇文章最后更新于 %s 天前，内容可能已经过时。"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<style>
+    :root {
+        --preloader-background-color: #fff;
+        --preloader-text-color: #000;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --preloader-background-color: #202124;
+            --preloader-text-color: #fff;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            --preloader-background-color: #fff;
+            --preloader-text-color: #000;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .ml13 {
+            font-size: 2.6rem !important; /* Adjust this value as needed */
+        }
+    }
+
+    .preloader {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem; /* Tailwind 'gap-4' is 1rem */
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        padding: 12px;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh; /* 'h-screen' is 100% of the viewport height */
+        background-color: var(--preloader-background-color);
+        z-index: 1100; /* 'z-[1100]' sets the z-index */
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    .ml13 {
+        font-size: 3.2rem;
+        /* text-transform: uppercase; */
+        color: var(--preloader-text-color);
+        letter-spacing: -1px;
+        font-weight: 500;
+        font-family: 'Chillax-Variable', sans-serif;
+        text-align: center;
+    }
+
+    .ml13 .word {
+        display: inline-flex;
+        flex-wrap: wrap;
+        white-space: nowrap;
+    }
+
+    .ml13 .letter {
+        display: inline-block;
+        line-height: 1em;
+    }
+</style>
+
+<div class="preloader">
+    <h2 class="ml13">
+        小马祈祷中 ...
+    </h2>
+    <script>
+        var textWrapper = document.querySelector('.ml13');
+        // Split text into words
+        var words = textWrapper.textContent.trim().split(' ');
+
+        // Clear the existing content
+        textWrapper.innerHTML = '';
+
+        // Wrap each word and its letters in spans
+        words.forEach(function(word) {
+            var wordSpan = document.createElement('span');
+            wordSpan.classList.add('word');
+            wordSpan.innerHTML = word.replace(/\S/g, "<span class='letter'>$&</span>");
+            textWrapper.appendChild(wordSpan);
+            textWrapper.appendChild(document.createTextNode(' ')); // Add space between words
+        });
+
+        var animation = anime.timeline({ loop: true })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [20, 0],
+                translateZ: 0,
+                opacity: [0, 1],
+                filter: ['blur(5px)', 'blur(0px)'],
+                easing: "easeOutExpo",
+                duration: 1200,
+                delay: (el, i) => 300 + 20 * i,
+            })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [0, -20],
+                opacity: [1, 0],
+                filter: ['blur(0px)', 'blur(5px)'],
+                easing: "easeInExpo",
+                duration: 1000,
+                delay: (el, i) => 15 * i,
+                complete: function() {
+                    hidePreloader();
+                }
+            }, '-=700');
+
+
+        let themeStatus = JSON.parse(localStorage.getItem('REDEFINE-THEME-STATUS'))?.isDark;
+
+        // If the theme status is not found in local storage, check the preferred color scheme
+        if (themeStatus === undefined || themeStatus === null) {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                themeStatus = 'dark';
+            } else {
+                themeStatus = 'light';
+            }
+        }
+
+        // Now you can use the themeStatus variable in your code
+        if (themeStatus) {
+            document.documentElement.style.setProperty('--preloader-background-color', '#202124');
+            document.documentElement.style.setProperty('--preloader-text-color', '#fff');
+        } else {
+            document.documentElement.style.setProperty('--preloader-background-color', '#fff');
+            document.documentElement.style.setProperty('--preloader-text-color', '#000');
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(hidePreloader, 5000); // Call hidePreloader after 5000 milliseconds if not already called by animation
+        });
+
+        function hidePreloader() {
+            var preloader = document.querySelector('.preloader');
+            preloader.style.opacity = '0';
+            setTimeout(function () {
+                preloader.style.display = 'none';
+            }, 200);
+        }
+    </script>
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                Rebel Killhouse
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    首页
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/archives"
+                                        >
+                                    <i class="fa-regular fa-archive fa-fw"></i>
+                                    归档
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="has-dropdown"
+                                   href="#"
+                                        onClick=&#34;return false;&#34;>
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    关于
+                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                                    <ul class="sub-menu">
+                                        
+                                            <li>
+                                                <a href="/about">
+                                                    ME
+                                                </a>
+                                            </li>
+                                        
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://github.com/MagicalLiPyFridge">
+                                                    GITHUB
+                                                </a>
+                                            </li>
+                                        
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://www.pixiv.net/en/users/91435847">
+                                                    PIXIV
+                                                </a>
+                                            </li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                    
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                首页
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/archives"
+                        >
+                            <span>
+                                归档
+                            </span>
+                            
+                                <i class="fa-regular fa-archive fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                        
+                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                             navbar-data-toggle="submenu-About"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                            
+                        </div>
+                        
+
+                        
+                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-About">
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           href="/about">ME</a>
+                                    </div>
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://github.com/MagicalLiPyFridge">GITHUB</a>
+                                    </div>
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://www.pixiv.net/en/users/91435847">PIXIV</a>
+                                    </div>
+                                
+                            </div>
+                        
+                    </li>
+            
+
+            
+            
+                
+                    
+                    
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           href="/tags"
+                        >
+                            <span>Tags</span>
+                            <i class="fa-regular fa-tags fa-sm fa-fw"></i>
+                        </a>
+                    </li>
+                
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
+        <div class="label text-third-text-color text-sm">标签</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">0</div>
+        <div class="label text-third-text-color text-sm">分类</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">12</div>
+        <div class="label text-third-text-color text-sm">文章</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			
+			
+			<img src="/images/room-9-1.jpg" alt="[WIP] Rebel Killhouse Room ⑨. 昌平地铁重度依赖：荷取化工的往事" class="w-full h-60 sm:h-72 md:h-80 object-cover sm:rounded-t-large dark:brightness-75" />
+			
+			<div class="w-full flex items-center absolute bottom-0 justify-start">
+				<h1 class="article-title-cover text-center mx-6 my-6 text-second-text-color bg-background-color-transparent px-4 py-3 text-3xl sm:text-4xl md:text-5xl font-semibold backdrop-blur-lg rounded-xl border border-border-color ">[WIP] Rebel Killhouse Room ⑨. 昌平地铁重度依赖：荷取化工的往事</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] shrink-0 rounded-medium border border-border-color p-px">
+				<img src="/images/lipy_avatar.jpg">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">Litempyre</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">12-23-2026 01:25:09</span>
+        <span class="mobile">12-23-2026 01:25:09</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">12-23-2026 15:16:28</span>
+            <span class="mobile">12-23-2026 15:16:28</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
+
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/events/">events</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/touhou-project/">touhou project</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+        <span class="article-wordcount article-meta-item">
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>2.3k 字</span>
+        </span>
+    
+    
+        <span class="article-min2read article-meta-item">
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>8 分钟</span>
+        </span>
+    
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<p>12&#x2F;23&#x2F;2026</p>
+<p><strong>BGM: Demetori - 红楼 ~ Eastern Dream  (如臨深遠 ～ 雨縒煙柳～)</strong></p>
+<hr>
+<p>荷取化工是北京化工大学的东方Project交流QQ群。</p>
+<p>QQ群号656060725，进群需要答上5个车万角色的名字。群头像为<a class="link"   target="_blank" rel="noopener" href="https://space.bilibili.com/403511847" >蛮果<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>绘制的河城荷取，荷取是北化车万的吉祥物；背景图为<a class="link"   target="_blank" rel="noopener" href="https://www.pixiv.net/en/artworks/97296698" >牛土绘制的雪中莉莉白<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>，因为北化昌平是一个没有春天的地方。</p>
+<p>荷取化工现由<strong>瘫痪摩多罗</strong>主导运营，名义上是北化微水动漫艺术爱好者协会（前<a class="link"   target="_blank" rel="noopener" href="https://space.bilibili.com/122468877" >微水动漫社<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>）学生社团的一个兴趣小组，实际运作与微水没有直接关联。如今荷取化工参与&#x2F;组织有多个同好活动：周常小聚，约饭，摄影活动，校外东方例会，北京THO&amp;THP，<a class="link"   target="_blank" rel="noopener" href="https://thbwiki.cc/%E5%8C%97%E4%BA%AC%E4%B8%9C%E6%96%B9%E7%99%BE%E6%A0%A1%E5%A4%A9%E5%88%99" >东方百校天则<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>，乃至北科北化联合东方例会——<a class="link"   target="_blank" rel="noopener" href="https://zhongdingming.cn/" >东方钟鼎铭<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。希望大家玩的开心！</p>
+<p><strong>由于<u>北化昌平糟糕的地缘因素限制</u>和繁重课业的压力，荷取化工一路走来并不顺利。化工怎么办，只有天知道。</strong></p>
+<p>26年最后一次周常mason提一个建荷取化工博物馆的计划，我（锂哌）应该是现在记得最多的了。写吧。肉体记忆是极其脆弱的，实体副本也难逃一死，互联网可以保存更久。</p>
+<hr>
+<h3 id="被遗忘的雪中旧都"><a href="#被遗忘的雪中旧都" class="headerlink" title="被遗忘的雪中旧都"></a>被遗忘的雪中旧都</h3><p>在遥远的过去，北化的车万在微水动漫社中不时活跃过，在北化昌平的工训中心线切割工艺展品区，可以看到16级留下的灵梦和魔理沙Bad apple，这是北化昌平新校区启用之前的车万人留下唯一的痕迹。25年微水把一个毕业组办部元老邀请来一起逛ijoy，我和穆承发现初中时拉他入坑车万的人居然是<a class="link"   target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1NM4m1Q7XK/" >黑桐干也<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
+<p>北化老北区（现中国石油大学昌平校区）不像是一个能开出东方例会的地方（很遗憾如今也不是），而北化昌平新校区如果对外开东方例会的话，例会的主要受众（京城内大学生）独自前往北化昌平校区是很费时费力甚至有<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Mv4y1w7Gr"><strong>安全隐患</strong></a>的。北化昌平和城区隔着一条旧路一整个昌平线，有40甚至50公里远，距离最近的生活热点：南口镇3公里，地铁站5公里，乐多港6公里，昌平城区11公里。地理劣势是北化学生必须面对的难题。</p>
+<blockquote>
+<p><a class="link"   target="_blank" rel="noopener" href="https://sakriperov.github.io/2026/10/05/%E6%B2%A1%E6%9C%89%E5%9C%B0%E9%93%81%E7%9A%84%E5%8C%97%E4%BA%AC%E4%BA%A4%E9%80%9A%E6%8C%87%E5%8D%97" >这地方周围啥也没有，我没开玩笑。<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+</blockquote>
+<p>荷取化工由<em><strong>Useless-Husky</strong></em>在2019年9月建立和运营，当时还有很多在老北区吃过苦头的同学。直至23年换届时，群主为Husky，绿牌为探女，月炀风起，凛兔，Kazami Yuri，Strawberry Fields，如今都已毕业离开北化。</p>
+<p>Husky在北化昌平活动时，带人参与过北理沙包大会等外校东方例会，第一届北京THO，第一届北京THP等活动，还买过黄牛票。在北化昌平新校区尚不完善的环境下，也能搞出小聚活动（如群公告21年元旦小聚）。Husky搬到东区之后，也是后来24年北京各车万活动的常客。</p>
+<p>Husky是化工专业，擅长单色手绘，自制了很多车万二军角色的cos（甚至包括玉造须魅丸），常以TH17及以后的角色形态出击。Husky给同好送出过很多签绘，还有车万x刃牙大作《车万道》，画过超120名车万角色，是当之无愧的车万人柱力。Husky还有一个等身人偶老婆，在Husky的精心照料下有多种角色形态（常见美宵，斯塔），十分招人喜爱，群u称为美宵娃。Husky动手能力极强，甚至可以带着美宵娃骑自行车。</p>
+<p>可惜Husky的一片真心招来了天意爷的嫉妒，Husky被延毕在东区多呆了两年，患有ASD谱系障碍且需要服药，极大削弱了Husky的社交力，也让Husky画画不敢上色。如今的Husky在化工岗位辛勤的工作着，用不多的闲暇时间努力学习着新的绘画技术，期待着假期的车万线下活动。祝愿Husky能每天工作平安，在车万线下活动玩的开心找到真爱女友，克服身心障碍，幸福地生活下去。</p>
+<p><strong>探女</strong><sup><sup>（在一次群内见证事件后随Husky退群）</sup></sup><sub><sub>并非其昵称，当时头像为探女而大家所称呼</sub></sub>也运营过社群，“西瓜计划”线下抓同好和小聚，留下了荷取化工最初的群u。探女也常出cos，常以姬海棠和辉夜形态出击。探女约毛被Anteros<sup><sup>QQ1670387334</sup></sup>吞钱放鸽子<sub><sub>锂哌约毛交定金也吞钱放鸽子</sub></sub>之后在群里挂了这人<sub><sub>然而如今你也能在车万常见她</sub></sub>。贴吧用户“裴成环门下走狗”疑似和探女有过矛盾，在北化吧指责车万和微水对他人身攻击，这是微水23换血之前的遗留矛盾，与车万无关。如今探女已不在车万活动。</p>
+<h3 id="向着将要永远封冻的京都，一起去吧。"><a href="#向着将要永远封冻的京都，一起去吧。" class="headerlink" title="向着将要永远封冻的京都，一起去吧。"></a>向着将要永远封冻的京都，一起去吧。</h3><!-- 我高考574，本来报的第一志愿在东北大学和广州大学之间徘徊，然后打算去东北大学。预选志愿之后我爸发现分不够，再仔细选择，第一志愿给到了北化，第二志愿矿大北京。现在看来，如果我当初能少耍车万，多考几十分去东北大学，去给梧秋和她的独立游戏工作室打工，我的命运就会改变，我就少走弯路了。 -->
+<p><a class="link"   target="_blank" rel="noopener" href="https://space.bilibili.com/1818980193/" >甜甜薇大小姐<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>是一个蕾米厨，不仅几经装修把北化昌平二教修成了红魔馆的样子，继承了红魔馆内部空间扭曲的特性，还配套了雾之湖，安排了如同红魔馆一般低下的行政效率，甚至学来了蕾米操纵他人命运的能力。<br><sup><sup>由Locked boy发现。伟大的发现！</sup></sup><br>2023年北京车万线下活动开始复苏，23年9月30日，北京东方百校天则在北邮成功举办。<em>命运的齿轮开始转动，北化这一届开始三周军训，因为北化29号军训才结束，30号北化车万新人们有些还很累很脏，没有精力去百校天则</em>，只能在紫竹四楼小聚。其中就有锂哌，此时的锂哌还未意识到这一决定会对他和荷取化工造成何等的影响。</p>
+<p>23年10月，<strong>穆承</strong>设计了荷取化工的初版logo（版本0），换掉了摩多罗立绘。11月初雪，各位群u一起出门堆了一个雪琪露诺fumo，然后一起摆fumo合照，在紫竹四楼约饭。<sub><sub>我以前很喜欢吃紫四的，有一种土豆块拌饭特别好吃，怎么也吃不饱。如今的紫四已经完全换血，而且歇业早，我真的恨死了。</sub></sub></p>
+<p>23年12月，荷取化工群主交给锂哌。我也没有和Husky多说，也没有别人想当群主，就直接给了，可能是Husky见过我自搭的cos吧。与此同时，穆承也接手了微水组办部，微水即将复苏。</p>
+<h3 id="宴会异变前夜"><a href="#宴会异变前夜" class="headerlink" title="宴会异变前夜"></a>宴会异变前夜</h3><p>牢锂在家呆了一个暑假，什么也没研究明白。先前在北京THO看到别的学校拉旗帜合照，也没意识到什么。直到和微水一起去24年3月葱韵环京，是水猫还是不可燃还是谁，见到我的fumo，邀请北化的各位参加第一次北林东方例会。3月北京THP前一天，牢锂还打算试穿cos去场地认识布置冰屋社的林兵，结果化了妆过来人都跑光了，牢锂再一次错过了改变命运的机会。THP当天也只认出了碎月红楼老师，牢锂只能梦想以后也能做的像碎月红楼那样好，像北林那样好。</p>
+<p>Locked boy是荷取化工的STG人柱力，是能直面绀珠传和星莲船的男人，荷取化工最不信鸭翼之人。在牢锂还在春之岸边播放器的时候，你boy哥已经硬刚星莲船H难度了。THP那天他拿我电脑打了好久的绀珠传。</p>
+<p>24年4月1的愚人节Title：北化东方例会！东方樱化宏 ~ Chaoran’s Physical Experiments. 樱是指樱花园，宏是宏德博学也就是校训。</p>
+<p>牢锂去第一次北林例会上打花映塚，打的一坨被爪巴一脚踢死。即使这样牢锂还是获得了奖品《雾上湖的童话》同人本，这可能是旧日支配者隐退之后化工第一次获得外校车万同好的礼物。然而牢锂不吃大⑨，反手抽奖送群u了。尚未开智的牢锂穿着个囧仙战袍拿着卡祖笛，想不到隔着一整个昌平线还能让人对荷取化工感兴趣的办法，只能在签绘墙上画荷取留群号。回程上命运齿轮再度转动，在昌平线上遇到了当时矿大车万群主可星命弧羽。你也是车万头子，以后多合作吧。</p>
+<h3 id="无间之钟-～-Infinite-Nightmare"><a href="#无间之钟-～-Infinite-Nightmare" class="headerlink" title="无间之钟 ～ Infinite Nightmare"></a>无间之钟 ～ Infinite Nightmare</h3><h3 id="冰我操！冰不许爆！冰既是刀！冰⑨是解药！"><a href="#冰我操！冰不许爆！冰既是刀！冰⑨是解药！" class="headerlink" title="冰我操！冰不许爆！冰既是刀！冰⑨是解药！"></a>冰我操！冰不许爆！冰既是刀！冰⑨是解药！</h3><h3 id="梦见了吗？什么都没见到吗？说出口也是徒劳，自己的话语…"><a href="#梦见了吗？什么都没见到吗？说出口也是徒劳，自己的话语…" class="headerlink" title="梦见了吗？什么都没见到吗？说出口也是徒劳，自己的话语…"></a>梦见了吗？什么都没见到吗？说出口也是徒劳，自己的话语…</h3><h3 id="双壳贝上的幻觉"><a href="#双壳贝上的幻觉" class="headerlink" title="双壳贝上的幻觉"></a>双壳贝上的幻觉</h3><h3 id="Yume-Maboroshi"><a href="#Yume-Maboroshi" class="headerlink" title="Yume, Maboroshi"></a>Yume, Maboroshi</h3>
+		</div>
+
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/events/">#events</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/touhou-project/">#touhou project</a>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+		
+		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+			
+			
+			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="next" rel="next" href="/Hell-World/">
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">Hell World（本网站阅读须知）</span>
+						<span class="post-nav-item">下一篇</span>
+					</span>
+					<span class="right arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-right"></i>
+					</span>
+				</a>
+			</div>
+			
+		</div>
+		
+
+
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">[WIP] Rebel Killhouse Room ⑨. 昌平地铁重度依赖：荷取化工的往事</div>
+		<ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A2%AB%E9%81%97%E5%BF%98%E7%9A%84%E9%9B%AA%E4%B8%AD%E6%97%A7%E9%83%BD"><span class="nav-text">被遗忘的雪中旧都</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%91%E7%9D%80%E5%B0%86%E8%A6%81%E6%B0%B8%E8%BF%9C%E5%B0%81%E5%86%BB%E7%9A%84%E4%BA%AC%E9%83%BD%EF%BC%8C%E4%B8%80%E8%B5%B7%E5%8E%BB%E5%90%A7%E3%80%82"><span class="nav-text">向着将要永远封冻的京都，一起去吧。</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%B4%E4%BC%9A%E5%BC%82%E5%8F%98%E5%89%8D%E5%A4%9C"><span class="nav-text">宴会异变前夜</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A0%E9%97%B4%E4%B9%8B%E9%92%9F-%EF%BD%9E-Infinite-Nightmare"><span class="nav-text">无间之钟 ～ Infinite Nightmare</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%B0%E6%88%91%E6%93%8D%EF%BC%81%E5%86%B0%E4%B8%8D%E8%AE%B8%E7%88%86%EF%BC%81%E5%86%B0%E6%97%A2%E6%98%AF%E5%88%80%EF%BC%81%E5%86%B0%E2%91%A8%E6%98%AF%E8%A7%A3%E8%8D%AF%EF%BC%81"><span class="nav-text">冰我操！冰不许爆！冰既是刀！冰⑨是解药！</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A2%A6%E8%A7%81%E4%BA%86%E5%90%97%EF%BC%9F%E4%BB%80%E4%B9%88%E9%83%BD%E6%B2%A1%E8%A7%81%E5%88%B0%E5%90%97%EF%BC%9F%E8%AF%B4%E5%87%BA%E5%8F%A3%E4%B9%9F%E6%98%AF%E5%BE%92%E5%8A%B3%EF%BC%8C%E8%87%AA%E5%B7%B1%E7%9A%84%E8%AF%9D%E8%AF%AD%E2%80%A6"><span class="nav-text">梦见了吗？什么都没见到吗？说出口也是徒劳，自己的话语…</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%8C%E5%A3%B3%E8%B4%9D%E4%B8%8A%E7%9A%84%E5%B9%BB%E8%A7%89"><span class="nav-text">双壳贝上的幻觉</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Yume-Maboroshi"><span class="nav-text">Yume, Maboroshi</span></a></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+            <div class="customize-info my-1">如果再也见不到你，那祝你早安，午安，晚安。</div>
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2025</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Litempyre</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 12 篇文章
+                    </span>
+                    
+                        <span>
+                            共 13.2k 字
+                        </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.9.0</a></span>
+        </div>
+        
+        
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container" role="dialog" aria-modal="true" aria-label="图片查看器">
+	<button class="image-viewer-close" type="button" aria-label="关闭">
+		<i class="fa-solid fa-xmark"></i>
+	</button>
+	<button class="image-viewer-prev" type="button" aria-label="上一页">
+		<i class="fa-solid fa-chevron-left"></i>
+	</button>
+	<div class="image-viewer-frame">
+		<img src="" alt="">
+	</div>
+	<div class="image-viewer-exif-panel hidden absolute left-1/2 bottom-20 -translate-x-1/2 w-[min(92vw,420px)] max-h-[60vh] overflow-hidden rounded-2xl bg-background-color-transparent-80 p-4 text-left shadow-redefine-flat backdrop-blur-md" role="dialog" aria-label="EXIF" aria-hidden="true">
+		<div class="flex items-center justify-between mb-3">
+			<span class="text-sm font-semibold text-first-text-color">EXIF</span>
+			<button class="image-viewer-exif-close flex h-8 w-8 items-center justify-center rounded-full bg-background-color-transparent-80 text-first-text-color transition hover:bg-background-color-transparent-40" type="button" aria-label="关闭">
+				<i class="fa-solid fa-xmark text-[0.65rem]"></i>
+			</button>
+		</div>
+		<div class="image-viewer-exif-cards grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto pr-1 scrollbar-hide"></div>
+		<template class="image-viewer-exif-card-template">
+			<div class="rounded-lg bg-background-color-transparent-40 px-3 py-2">
+				<div class="image-viewer-exif-card-header flex items-center gap-2 mb-1">
+					<i class="image-viewer-exif-card-icon fa-solid fa-circle-info text-xs text-third-text-color"></i>
+					<div class="image-viewer-exif-card-title text-xs font-semibold text-first-text-color"></div>
+				</div>
+				<div class="image-viewer-exif-card-items flex flex-col gap-1"></div>
+			</div>
+		</template>
+	</div>
+	<button class="image-viewer-exif-toggle flex items-center gap-2 hidden absolute left-1/2 bottom-6 -translate-x-1/2 rounded-full border border-border-color bg-background-color-transparent-80 px-4 py-2 text-first-text-color backdrop-blur-md transition hover:bg-background-color-transparent-40" type="button" aria-label="EXIF" aria-expanded="false">
+		<i class="fa-solid fa-circle-info text-xs"></i>
+		<span class="text-xs font-semibold uppercase tracking-wider">EXIF</span>
+	</button>
+	<button class="image-viewer-next" type="button" aria-label="下一页">
+		<i class="fa-solid fa-chevron-right"></i>
+	</button>
+</div>
+
+
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    window.swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+
+    window.dispatchEvent(
+        new CustomEvent("redefine:swup:ready", {
+            detail: {
+                swup: window.swup,
+            },
+        }),
+    );
+</script>
+
+
+
+
+	
+<script src="/js/build/main.js" type="module"></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+
+	
+</body>
+
+</html>
